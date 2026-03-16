@@ -11,9 +11,9 @@ from scipy.optimize import brentq
 import matplotlib.pyplot as plt
 import matplotlib.patches as mpatches
 
-# ============================================================
+
 # PARAMETROS DEL GUIA DE ONDA
-# ============================================================
+
 n_co    = 1.5        # Indice de refraccion del nucleo
 n_cl    = 1.0        # Indice de refraccion del revestimiento (= sustrato)
 h       = 1.0e-6     # Ancho del nucleo [m]
@@ -39,9 +39,9 @@ print(f"  theta_c = {np.degrees(theta_c):.6f}deg")
 print()
 
 
-# ============================================================
+
 # PARTE 1 - METODO DE RAYOS
-# ============================================================
+
 # Fase de reflexion TE en TIR (theta = angulo con la normal de la interfaz)
 def phi_TE(theta):
     val = np.sin(theta)**2 - (n_cl/n_co)**2
@@ -107,9 +107,9 @@ for m in range(10):
                 pass
 
 
-# ============================================================
+
 # PARTE 2 - METODO ONDULATORIO
-# ============================================================
+
 # Ecuaciones caracteristicas TE
 def ce_TE_even(kappa):
     g2 = R**2 - kappa**2
@@ -180,9 +180,9 @@ for label, f_ev, f_od, lst in [
     for i, m in enumerate(lst):
         m['m'] = i
 
-# ============================================================
+
 # COMPARACION
-# ============================================================
+
 print()
 print("=" * 55)
 print("    COMPARACION RAYOS vs. ONDULATORIO")
@@ -199,9 +199,9 @@ for r, w in zip(modos_TM_ray, modos_TM_w):
           f"{np.degrees(w['theta']):.6f}    {w['neff']:.8f}    {err:.4f}")
 
 
-# ============================================================
+
 # FIGURA 1 - Autoconsistencia (Metodo de Rayos)
-# ============================================================
+
 fig, axes = plt.subplots(1, 2, figsize=(14, 5))
 tp = np.linspace(theta_c + 1e-5, np.pi/2 - 1e-5, 4000)
 colores = ['#1f77b4', '#ff7f0e', '#2ca02c', '#d62728']
@@ -227,9 +227,9 @@ plt.tight_layout()
 plt.savefig('fig1_rayos.png', dpi=160, bbox_inches='tight')
 plt.close()
 
-# ============================================================
+
 # FIGURA 2 - Solucion Grafica TE
-# ============================================================
+
 fig, ax = plt.subplots(figsize=(8, 7))
 kh2_vec = np.linspace(0.01, V + 0.3, 3000)
 ax.plot(kh2_vec, np.sqrt(np.maximum(V**2 - kh2_vec**2, 0)),
@@ -263,9 +263,9 @@ plt.tight_layout()
 plt.savefig('fig2_ondulatorio_TE.png', dpi=160, bbox_inches='tight')
 plt.close()
 
-# ============================================================
+
 # FIGURA 3 - Solucion Grafica TM
-# ============================================================
+
 fig, ax = plt.subplots(figsize=(8, 7))
 ax.plot(kh2_vec, np.sqrt(np.maximum(V**2 - kh2_vec**2, 0)),
         'k-', lw=2.5, label=f'$R = V = {V:.3f}$')
@@ -299,9 +299,9 @@ plt.tight_layout()
 plt.savefig('fig3_ondulatorio_TM.png', dpi=160, bbox_inches='tight')
 plt.close()
 
-# ============================================================
+
 # FIGURAS 4 & 5 - Distribuciones de campo
-# ============================================================
+
 x_co  = np.linspace(-h/2,  h/2,    600)
 x_pos = np.linspace( h/2,  h/2 + 2.5e-6, 400)
 x_neg = np.linspace(-h/2 - 2.5e-6, -h/2, 400)
