@@ -1,0 +1,2 @@
+# Analisis-de-Guia-de-Onda-Plano-Simetrico-mediante-Metodo-de-Rayos-y-Metodo-Ondulatorio
+Se analiza una guía de onda plana simétrica vidrio–aire (nco = 1,5, ncl = 1,0, h = 1 μm, λ0 = 1 μm) mediante el método de rayos (Taller 1, parte 1) y el método ondulatorio (Taller 1, parte 2). Se identifican los seis modos guiados TE y TM, reportando el ángulo θ y el índice efectivo neff de cada uno. Los resultados se comparan entre ambos métodos.
